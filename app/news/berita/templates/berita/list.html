@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portal Berita</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(
+          135deg,
+          #0077be 0%,
+          #00a8cc 50%,
+          #00c9a7 100%
+        );
+        min-height: 100vh;
+        padding: 20px;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        border-radius: 25px;
+        padding: 30px;
+        box-shadow: 0 25px 50px rgba(0, 119, 190, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+      h1 {
+        background: linear-gradient(135deg, #0077be, #00a8cc, #00c9a7);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 30px;
+        text-align: center;
+        font-size: 2.5em;
+        font-weight: 800;
+      }
+      .search-form {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 30px;
+        background: linear-gradient(
+          145deg,
+          rgba(0, 201, 167, 0.1),
+          rgba(0, 168, 204, 0.1)
+        );
+        padding: 25px;
+        border-radius: 15px;
+        border: 2px solid rgba(0, 201, 167, 0.3);
+        backdrop-filter: blur(10px);
+      }
+      .search-form input {
+        flex: 1;
+        padding: 15px 20px;
+        border: 2px solid rgba(0, 168, 204, 0.3);
+        border-radius: 12px;
+        font-size: 16px;
+        background: rgba(255, 255, 255, 0.8);
+        color: #2c3e50;
+        transition: all 0.3s;
+      }
+      .search-form input:focus {
+        outline: none;
+        border-color: #00c9a7;
+        background: white;
+        box-shadow: 0 0 0 3px rgba(0, 201, 167, 0.1);
+      }
+      .search-form input::placeholder {
+        color: #0077be;
+        opacity: 0.7;
+      }
+      .search-form button {
+        padding: 15px 30px;
+        background: linear-gradient(135deg, #00c9a7, #00a8cc);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: bold;
+        transition: all 0.3s;
+        box-shadow: 0 6px 20px rgba(0, 201, 167, 0.3);
+      }
+      .search-form button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(0, 201, 167, 0.4);
+      }
+      .search-form a {
+        padding: 15px 20px;
+        background: linear-gradient(135deg, #0077be, #00a8cc);
+        color: white;
+        text-decoration: none;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        font-weight: bold;
+        transition: all 0.3s;
+        box-shadow: 0 6px 20px rgba(0, 119, 190, 0.3);
+      }
+      .search-form a:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(0, 119, 190, 0.4);
+      }
+      .berita-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 25px;
+      }
+      .berita-item {
+        background: linear-gradient(
+          145deg,
+          rgba(255, 255, 255, 0.9),
+          rgba(0, 201, 167, 0.05)
+        );
+        border: 1px solid rgba(0, 168, 204, 0.2);
+        border-radius: 20px;
+        overflow: hidden;
+        transition: all 0.4s ease;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 5px 15px rgba(0, 168, 204, 0.1);
+      }
+      .berita-item:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(0, 201, 167, 0.2);
+        border-color: rgba(0, 201, 167, 0.4);
+      }
+      .berita-item img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+      }
+      .berita-item:hover img {
+        transform: scale(1.05);
+      }
+      .berita-content {
+        padding: 25px;
+      }
+      .berita-item h2 {
+        background: linear-gradient(135deg, #0077be, #00a8cc);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-size: 1.4em;
+        margin-bottom: 12px;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+      .berita-item p {
+        color: #0077be;
+        margin-bottom: 18px;
+        opacity: 0.8;
+        font-weight: 500;
+      }
+      .btn {
+        display: inline-block;
+        background: linear-gradient(135deg, #00c9a7, #00a8cc);
+        color: white;
+        padding: 12px 28px;
+        text-decoration: none;
+        border-radius: 25px;
+        transition: all 0.3s ease;
+        font-weight: bold;
+        box-shadow: 0 6px 15px rgba(0, 201, 167, 0.3);
+        font-size: 0.95em;
+      }
+      .btn:hover {
+        transform: translateY(-2px) scale(1.05);
+        box-shadow: 0 10px 25px rgba(0, 201, 167, 0.4);
+      }
+      .loading {
+        text-align: center;
+        padding: 50px;
+        background: linear-gradient(135deg, #0077be, #00c9a7);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-size: 1.3em;
+        font-weight: 600;
+      }
+      .no-results {
+        text-align: center;
+        padding: 50px;
+        color: #0077be;
+        font-size: 1.1em;
+        font-weight: 500;
+        background: linear-gradient(
+          145deg,
+          rgba(0, 201, 167, 0.05),
+          rgba(0, 168, 204, 0.05)
+        );
+        border-radius: 15px;
+        border: 2px solid rgba(0, 201, 167, 0.2);
+      }
+      @media (max-width: 768px) {
+        .container {
+          padding: 20px;
+        }
+        .search-form {
+          flex-direction: column;
+          gap: 12px;
+        }
+        .berita-grid {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+        h1 {
+          font-size: 2em;
+        }
+        .berita-item {
+          border-radius: 15px;
+        }
+        .berita-content {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>📰 Portal Berita Terkini</h1>
+
+      <div class="search-form">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Cari berita berdasarkan judul..."
+        />
+        <button onclick="searchBerita()">🔍 Cari</button>
+        <a href="#" onclick="resetSearch(); return false;">🔄 Reset</a>
+      </div>
+
+      <div id="berita-container" class="berita-grid">
+        <div class="loading">⏳ Memuat berita...</div>
+      </div>
+    </div>
+    <script>
+      let allBerita = [];
+
+      // Fetch data dari API saat halaman load
+      function loadBerita() {
+        fetch("/api/berita/")
+          .then((response) => response.json())
+          .then((data) => {
+            allBerita = data;
+            displayBerita(data);
+          })
+          .catch((error) => {
+            console.error("Error:", error);
+            document.getElementById("berita-container").innerHTML =
+              '<div class="no-results">❌ Gagal memuat data berita.</div>';
+          });
+      }
+
+      // Tampilkan berita
+      function displayBerita(beritaList) {
+        const container = document.getElementById("berita-container");
+
+        if (beritaList.length === 0) {
+          container.innerHTML =
+            '<div class="no-results">🔍 Tidak ada berita yang ditemukan.</div>';
+          return;
+        }
+
+        container.innerHTML = "";
+
+        beritaList.forEach((berita) => {
+          const beritaDiv = document.createElement("div");
+          beritaDiv.className = "berita-item";
+
+          beritaDiv.innerHTML = `
+                    ${
+                      berita.gambar
+                        ? `<img src="${berita.gambar}" alt="${berita.judul}">`
+                        : ""
+                    }
+                    <div class="berita-content">
+                        <h2>${berita.judul}</h2>
+                        <p>📅 ${new Date(berita.tanggal).toLocaleDateString(
+                          "id-ID",
+                          {
+                            weekday: "long",
+                            year: "numeric",
+                            month: "long",
+                            day: "numeric",
+                          }
+                        )}</p>
+                        <a href="/api/detail/html/berita/${
+                          berita.id
+                        }/" class="btn">Baca Selengkapnya →</a>
+                    </div>
+                `;
+
+          container.appendChild(beritaDiv);
+        });
+      }
+
+      // Search berita
+      function searchBerita() {
+        const query = document
+          .getElementById("searchInput")
+          .value.toLowerCase();
+
+        if (query === "") {
+          displayBerita(allBerita);
+          return;
+        }
+
+        // Filter berita berdasarkan judul
+        const filtered = allBerita.filter((berita) =>
+          berita.judul.toLowerCase().includes(query)
+        );
+
+        displayBerita(filtered);
+      }
+
+      // Reset search
+      function resetSearch() {
+        document.getElementById("searchInput").value = "";
+        displayBerita(allBerita);
+      }
+
+      // Event listener untuk Enter key
+      document
+        .getElementById("searchInput")
+        .addEventListener("keypress", function (e) {
+          if (e.key === "Enter") {
+            searchBerita();
+          }
+        });
+
+      // Load berita saat halaman dimuat
+      loadBerita();
+    </script>
+  </body>
+</html>
